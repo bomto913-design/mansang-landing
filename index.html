@@ -319,6 +319,16 @@
   .sent.hidden{display:none}
   .sent-box{width:100%;max-width:480px;background:var(--card);border-radius:20px 20px 0 0;padding:28px 22px calc(22px + env(safe-area-inset-bottom));display:grid;gap:10px}
   .sent-box h3{font-family:var(--serif);font-size:22px}
+  .sent-box{max-height:92vh;overflow:auto}
+  .pay{background:var(--paper);border-radius:14px;padding:14px 16px;display:grid;gap:10px;margin-bottom:4px}
+  .pay-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;color:var(--ink-2)}
+  .pay-row b{color:var(--ink);text-align:right}
+  .pay-row .amt-big{font-size:22px;color:var(--accent)}
+  .pay-acct{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px}
+  .pay-acct small{display:block;font-size:13px;color:var(--ink-2)}
+  .pay-acct b{display:block;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .pay-acct button{flex:none;border:0;background:var(--accent);color:#fff;font:600 15px var(--sans);border-radius:10px;padding:11px 14px;cursor:pointer;min-height:44px}
+  .pay-note{font-size:13px!important;color:var(--muted)!important;margin:0!important}
   .sent-box p{font-size:16px;color:var(--ink-2);margin:0 0 6px}
   [hidden]{display:none!important}
   .revsum{margin-top:14px;font-size:17px;color:var(--ink-2)}
@@ -597,13 +607,13 @@
     <h2>신청부터 받아 보시기까지</h2>
     <ol class="flow">
       <li><h3>신청서 작성</h3><p>상품을 고르고 생년월일시와 요즘 상황을 적어 주세요.</p></li>
-      <li><h3>계좌로 입금</h3><p>신청 후 안내드리는 계좌로 입금해 주세요. 결제는 계좌이체만 받습니다.</p></li>
+      <li><h3>계좌로 입금</h3><p>신청서를 보내시면 바로 입금 계좌와 금액이 나옵니다. 결제는 계좌이체만 받습니다.</p></li>
       <li><h3>36시간 이내 발송</h3><p>입금이 확인된 때부터 36시간 안에 이메일로 PDF를 보내 드립니다.</p></li>
       <li><h3>받아 보신 뒤</h3><p>파일이 열리지 않거나 메일이 오지 않으면 <a href="https://pf.kakao.com/_xdBGKX" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">카카오톡 채널</a>로 말씀해 주세요.</p></li>
     </ol>
     <div class="box">
       <h3>입금 계좌</h3>
-      <p>신청서를 받은 뒤 적어 주신 연락처로 입금 계좌와 금액을 문자로 안내해 드립니다.</p>
+      <p>신청서를 보내시면 완료 화면에 입금 계좌와 금액이 바로 나옵니다.</p>
       <p class="help">입금자명이 신청자와 다르면 신청서에 적어 주세요.</p>
     </div>
     <div class="box">
@@ -651,7 +661,7 @@
       <fieldset>
         <legend>신청하시는 분</legend>
         <div class="f"><label for="aName">성함 <span class="req">*</span></label><input id="aName" type="text" autocomplete="name" required></div>
-        <div class="f"><label for="aTel">연락처 <span class="req">*</span></label><input id="aTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required><p class="help">입금 안내를 문자로 보내 드립니다.</p></div>
+        <div class="f"><label for="aTel">연락처 <span class="req">*</span></label><input id="aTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required><p class="help">입금 확인이나 풀이서 발송 관련으로 연락드릴 때 씁니다.</p></div>
         <div class="f"><label for="aMail">풀이서 받으실 이메일 <span class="req">*</span></label><input id="aMail" type="email" autocomplete="email" placeholder="example@naver.com" required></div>
         <div class="f"><label for="aDep">입금자명 <small style="color:var(--muted);font-weight:400">(신청자와 다를 때만)</small></label><input id="aDep" type="text"></div>
       </fieldset>
@@ -688,12 +698,18 @@
         <label class="agree"><input type="checkbox" id="agree" required> <span>개인정보 수집·이용에 동의합니다 (필수)<br><small style="color:var(--muted)">수집: 성함, 연락처, 이메일, 생년월일시 · 목적: 사주풀이 제공 · 보유: 풀이서 발송 후 1년 (추가 질문 응대 후 파기)</small></span></label>
       </fieldset>
       <button class="btn primary" type="submit">신청서 보내기</button>
-      <p class="help" style="text-align:center;margin-top:10px">신청 후 입금 안내 문자를 보내 드립니다.</p>
+      <p class="help" style="text-align:center;margin-top:10px">보내시면 바로 입금 계좌와 금액이 나옵니다.</p>
     </form>
     <div class="sent hidden" id="sent" role="dialog" aria-modal="true" aria-labelledby="sentT">
       <div class="sent-box">
         <h3 id="sentT">신청이 접수됐습니다</h3>
-        <p id="sentMsg">적어 주신 연락처로 입금 안내 문자를 보내 드립니다. 입금이 확인되면 36시간 안에 이메일로 풀이서를 보내 드립니다.</p>
+        <p id="sentMsg">아래 계좌로 입금해 주세요. 입금이 확인되면 36시간 안에 이메일로 풀이서를 보내 드립니다.</p>
+        <div class="pay">
+          <div class="pay-row"><span>상품</span><b id="payProd">-</b></div>
+          <div class="pay-row"><span>입금하실 금액</span><b id="payAmt" class="amt-big">-</b></div>
+          <div class="pay-acct"><div><small>국민은행 · 예금주 김아빈</small><b>689501-01-209923</b></div><button type="button" id="copyAcct">계좌 복사</button></div>
+          <p class="pay-note">입금자명이 신청자와 다르면 신청서에 적으신 입금자명으로 확인합니다.</p>
+        </div>
         <a class="btn kakao" href="https://pf.kakao.com/_xdBGKX" target="_blank" rel="noopener">궁금한 점은 카카오톡 채널로</a>
         <button type="button" class="btn ghost" id="sentClose">닫기</button>
       </div>
@@ -787,6 +803,11 @@
   const birth=(fs,c)=>{const x=[...document.querySelectorAll('#'+fs+' .three input')].map(i=>i.value.trim());return rad(c)+' '+x[0]+'년 '+x[1]+'월 '+x[2]+'일';};
   const sentEl=document.getElementById('sent'), form=document.getElementById('form'), subBtn=form.querySelector('button[type=submit]');
   document.getElementById('sentClose').addEventListener('click',()=>sentEl.classList.add('hidden'));
+  document.getElementById('copyAcct').addEventListener('click',async()=>{
+    const t='국민은행 689501-01-209923';
+    try{ await navigator.clipboard.writeText(t); toast('계좌번호를 복사했습니다'); }
+    catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('계좌번호를 복사했습니다');}catch(_){toast('689501-01-209923');} ta.remove(); }
+  });
   form.addEventListener('submit',async e=>{e.preventDefault();
     const two=product.selectedOptions[0].dataset.n==='2';
     const bx=[...document.querySelectorAll('#p1 .three input'+(two?', #p2 .three input':''))];
@@ -799,6 +820,9 @@
     subBtn.disabled=true; subBtn.textContent='보내는 중입니다…';
     try{
       await fetch(GF,{method:'POST',mode:'no-cors',body});
+      const po=product.selectedOptions[0];
+      document.getElementById('payProd').textContent=po.textContent.split('·').slice(0,2).join('·').trim();
+      document.getElementById('payAmt').textContent=Number(po.dataset.price).toLocaleString('ko-KR')+'원';
       sentEl.classList.remove('hidden'); form.reset(); same.dispatchEvent(new Event('change')); sync();
     }catch(err){
       toast('전송이 되지 않았습니다. 잠시 후 다시 눌러 주세요');
