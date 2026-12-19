@@ -326,6 +326,19 @@
   .review .stars{color:#E0A526;font-size:15px;letter-spacing:2px;margin-top:6px}
   .review blockquote{margin:8px 0 0;font-size:16px;line-height:1.75;color:var(--ink)}
   .review .who{margin-top:10px;font-size:13px;color:var(--muted)}
+  .tocs{display:grid;gap:14px;margin-top:22px}
+  @media(min-width:720px){.tocs{grid-template-columns:1fr 1fr}}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  .toc-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .toc-head h3{font-family:var(--serif);font-size:22px}
+  .toc .pages{flex:none;font-size:13px;font-weight:700;color:var(--accent);border:1.5px solid currentColor;border-radius:999px;padding:3px 10px}
+  .toc-price{margin-top:6px;font-size:16px;font-weight:700;color:var(--ink)}
+  .toc ol{list-style:none;counter-reset:t;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
+  .toc ol li{counter-increment:t;display:flex;gap:10px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+  .toc ol li::before{content:counter(t,decimal-leading-zero);flex:none;width:24px;font-size:13px;font-weight:700;color:var(--accent);padding-top:2px}
+  .toc-plus{margin-top:12px;font-size:16px;font-weight:700;color:var(--ink)}
+  .toc-bonus{margin-top:12px;background:var(--paper);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+  .toc-bonus b{color:var(--accent);margin-right:6px}
   .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:40;max-width:90%}
   .toast.show{opacity:1}
 </style>
@@ -478,6 +491,27 @@
           <span class="pk-price"><span class="who">1인</span>34,800<small>원</small></span>
           <button type="button" class="pk-btn" data-pick="평생 종합사주 1인">신청하기</button>
         </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5-0. 목차 -->
+  <section class="tint" id="toc">
+    <p class="eyebrow">목차</p>
+    <h2>풀이서에는<br>이런 내용이 담깁니다</h2>
+    <div class="tocs">
+      <article class="toc">
+        <div class="toc-head"><h3>2027년 신년 사주</h3><span class="pages">15쪽 내외</span></div>
+        <p class="toc-price">1인 19,800원 · 2인 35,900원</p>
+        <ol><li>총운</li><li>재물운</li><li>직업·사업운</li><li>연애·인간관계운</li><li>건강·멘탈운</li><li>올해의 선택 조언</li><li>13달 캘린더</li><li>신살·개운 루틴</li><li>향후 3년 미리보기와 다음 대운</li></ol>
+        <p class="toc-plus">+ 질문 답변</p>
+      </article>
+      <article class="toc">
+        <div class="toc-head"><h3>평생 종합 사주</h3><span class="pages">25쪽 내외</span></div>
+        <p class="toc-price">1인 34,800원 · 2인 59,900원</p>
+        <ol><li>사주 요약</li><li>타고난 본질</li><li>평생 재물운</li><li>직업 적성·사업운</li><li>연애·결혼·배우자운</li><li>인간관계</li><li>건강 체질</li><li>인생 시기별 흐름과 10년 대운</li><li>향후 5년 흐름</li></ol>
+        <p class="toc-plus">+ 질문 답변</p>
+        <p class="toc-bonus"><b>2인 보너스</b> 원하실 경우 두 분의 간단한 궁합을 함께 드립니다. (커플, 부부, 친구, 동업자 가능)</p>
       </article>
     </div>
   </section>
@@ -699,7 +733,7 @@
     ['.hero > *',''],
     ['section .eyebrow, section > h2, section > p, section > .btn, .caption, .hint',''],
     ['.chart','zoom'],['.ask','left'],['.manifesto',''],['.letter, .sign',''],
-    ['.use','left'],['.scene',''],['.slider','left'],['.pick','zoom'],['.bundle','zoom'],['.perks',''],['.cases',''],['.taste','zoom'],
+    ['.use','left'],['.scene',''],['.slider','left'],['.pick','zoom'],['.bundle','zoom'],['.toc',''],['.perks',''],['.cases',''],['.taste','zoom'],
     ['.plan',''],['.review',''],['.flow li','left'],['.box',''],['details',''],['fieldset:not(#p2)','']
   ];
   const seen=new Set();
